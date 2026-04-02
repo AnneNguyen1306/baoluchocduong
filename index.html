@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc nghiệm Từ vựng Tiếng Hàn: Học đường & Xã hội</title>
+    <title>Trắc nghiệm Từ vựng Tiếng Hàn Tổng Hợp (50 Câu)</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -19,20 +19,35 @@
         }
         .quiz-container {
             background: #fff;
-            padding: 20px 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             width: 100%;
-            max-width: 550px;
+            max-width: 600px;
         }
-        h2 { text-align: center; color: #2c3e50; }
-        .question { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; line-height: 1.4; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 10px; }
+        .progress-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            height: 10px;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #3498db;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .status-text { text-align: center; font-weight: bold; color: #7f8c8d; margin-bottom: 20px; }
+        .question { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; line-height: 1.5; }
         .choices { display: flex; flex-direction: column; gap: 10px; }
         .choice-btn {
             background: #ecf0f1;
             border: none;
             padding: 12px 15px;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 1em;
             text-align: left;
@@ -48,6 +63,7 @@
             display: none;
             font-size: 0.95em;
             line-height: 1.5;
+            border-radius: 4px;
         }
         .btn-next {
             margin-top: 20px;
@@ -55,7 +71,7 @@
             color: white;
             border: none;
             padding: 12px 20px;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
             font-size: 1.1em;
@@ -65,59 +81,101 @@
         .btn-next:hover { background: #2980b9; }
         .correct { background: #2ecc71 !important; color: white; }
         .wrong { background: #e74c3c !important; color: white; }
+        .result-screen { text-align: center; display: none; }
+        .result-screen h3 { color: #2ecc71; font-size: 1.5em; }
     </style>
 </head>
 <body>
 
 <div class="quiz-container">
-    <h2>Quiz: Học đường & Xã hội 🎓</h2>
-    <div id="quiz-content">
+    <div id="quiz-ui">
+        <h2>Ôn Tập Tiếng Hàn 🇰🇷</h2>
+        <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="status-text" id="status-text">Câu 1 / 50</div>
         <div class="question" id="question">Đang tải câu hỏi...</div>
         <div class="choices" id="choices"></div>
         <div class="explanation" id="explanation"></div>
         <button class="btn-next" id="next-btn" onclick="nextQuestion()">Câu tiếp theo</button>
     </div>
+    
+    <div class="result-screen" id="result-screen">
+        <h3>🎉 Chúc mừng bạn đã hoàn thành!</h3>
+        <p>Bạn đã xuất sắc vượt qua 50 câu hỏi từ vựng.</p>
+        <button class="btn-next" style="display:block; margin-top:20px;" onclick="location.reload()">Làm lại từ đầu</button>
+    </div>
 </div>
 
 <script>
     const quizData = [
-        {
-            question: "1. Từ viết tắt '야자' trong môi trường học đường Hàn Quốc có nghĩa là gì?",
-            choices: ["Cây dừa", "Hồ sơ học tập", "Tự học ban đêm", "Kỳ thi đại học"],
-            correct: 2,
-            explanation: "<b>Đáp án đúng: Tự học ban đêm.</b><br>Đây là từ viết tắt của '야간 자율 학습' (Dạ gian tự luật học tập - Tự học ban đêm). Học sinh Hàn thường ở lại trường học đến tối mịt."
-        },
-        {
-            question: "2. Cụm từ nào mang ý nghĩa 'xử phạt nhẹ nhàng, qua loa' đối với những lỗi lầm nghiêm trọng?",
-            choices: ["솜방망이 처벌", "사랑의 매", "패널티", "체벌"],
-            correct: 0,
-            explanation: "<b>Đáp án đúng: 솜방망이 처벌.</b><br>'솜' là bông, '방망이' là cây gậy, '처벌' (Xử phạt). Đánh bằng 'gậy bông' thì không hề đau, từ này dùng để mỉa mai những hình phạt quá nhẹ so với tội lỗi gây ra."
-        },
-        {
-            question: "3. Trong tiếng Hàn, từ '사이다' (nước ngọt có ga/cider) được dùng như một từ lóng để chỉ điều gì?",
-            choices: ["Sự bực tức, oan ức", "Cảm giác sảng khoái, thỏa mãn", "Người nổi tiếng", "Sự chữa lành"],
-            correct: 1,
-            explanation: "<b>Đáp án đúng: Cảm giác sảng khoái, thỏa mãn.</b><br>Khi xem phim hoặc thấy một tình huống giải quyết dứt khoát, trừng trị kẻ xấu đích đáng, người Hàn dùng từ này vì nó mang lại cảm giác 'đã' như khi uống nước có ga mát lạnh."
-        },
-        {
-            question: "4. Cụm từ nào chỉ sự tăng trưởng kinh tế thần tốc của Hàn Quốc sau chiến tranh?",
-            choices: ["생기부", "트라우마", "수능 시즌", "한강의 기적"],
-            correct: 3,
-            explanation: "<b>Đáp án đúng: 한강의 기적.</b><br>Hán Việt là 'Hán Giang kỳ tích', dịch ra là 'Kỳ tích sông Hàn'. Đây là cụm từ nổi tiếng toàn thế giới khi nói về sự vươn lên của kinh tế Hàn Quốc."
-        },
-        {
-            question: "5. Từ nào diễn tả cảm giác 'bất công, oan ức'?",
-            choices: ["억울하다", "끔찍하다", "공정하다", "여유"],
-            correct: 0,
-            explanation: "<b>Đáp án đúng: 억울하다.</b><br>'억울하다' nghĩa là oan ức. Các từ còn lại: 끔찍하다 (Kinh khủng), 공정하다 (Công chính/Công bằng), 여유 (Sự dư dả/Thảnh thơi)."
-        }
+        // --- CẢM XÚC & TÂM LÝ ---
+        { q: "Từ lóng diễn tả việc 'đá chăn' vì tự nhiên nhớ lại chuyện xấu hổ trước khi ngủ?", c: ["후회", "실수", "이불킥", "자책"], a: 2, e: "<b>이불킥</b>. Ghép giữa '이불' (cái chăn) và '킥' (đá)." },
+        { q: "Thuật ngữ tâm lý chỉ sự 'nghiền ngẫm', suy nghĩ lặp đi lặp lại về một vấn đề tiêu cực?", c: ["우울감", "악순환", "반추", "해결책"], a: 2, e: "<b>반추</b> (Phản sô). Nghĩa đen là nhai lại, nghĩa bóng là nghiền ngẫm." },
+        { q: "Cảm giác 'khổ sở, đau khổ' trong tiếng Hàn là gì?", c: ["괴롭다", "창피하다", "뿌듯하다", "단순하다"], a: 0, e: "<b>괴롭다</b> là khổ sở. 창피하다 là xấu hổ, 뿌듯하다 là tự hào." },
+        { q: "Từ tượng thanh/tượng hình mô tả tiếng 'thì thầm'?", c: ["복닥복닥", "속닥속닥", "알록달록", "자꾸"], a: 1, e: "<b>속닥속닥</b> là thì thầm. 복닥복닥 là nhộn nhịp, 알록달록 là sặc sỡ." },
+        { q: "Làm giảm sút, 'bào mòn' lòng tự trọng thì dùng động từ nào?", c: ["깎아먹다", "극복하다", "되풀이하다", "소화하다"], a: 0, e: "<b>깎아먹다</b>: Nghĩa đen là gọt ăn, bóng là bào mòn (lòng tự trọng/자존감)." },
+        { q: "Cảm giác tự hào và mãn nguyện khi đạt được thành tựu?", c: ["우울감", "불안감", "성취감", "자책"], a: 2, e: "<b>성취감</b> (Thành tựu cảm)." },
+        { q: "Trạng thái buồn rầu, trầm cảm?", c: ["우울감", "생존", "본능", "시야"], a: 0, e: "<b>우울감</b> (Ưu uất cảm)." },
+        { q: "Từ nào mang nghĩa 'khách quan'?", c: ["긍정적", "부정적", "심리적", "객관적"], a: 3, e: "<b>객관적</b> (Khách quan đích)." },
+        { q: "Từ chỉ sự 'vượt qua' khó khăn, thử thách?", c: ["인정하다", "극복하다", "거부하다", "정리하다"], a: 1, e: "<b>극복하다</b> (Khắc phục)." },
+        { q: "Động từ 'thừa nhận' một sự thật?", c: ["인정하다", "거부하다", "분리하다", "멈추다"], a: 0, e: "<b>인정하다</b> (Nhận định - Thừa nhận)." },
+        { q: "Từ nào mang nghĩa 'phân ly, tách biệt'?", c: ["전환하다", "환기하다", "분리하다", "적용하다"], a: 2, e: "<b>분리하다</b> (Phân ly)." },
+        { q: "Hành động 'làm mới không khí' hoặc 'thay đổi tâm trạng'?", c: ["청소", "빨래", "환기하다", "집중하다"], a: 2, e: "<b>환기하다</b> (Hoán khí)." },
+        { q: "Động từ 'lôi ra, kéo ra' (ví dụ lôi ra những suy nghĩ tích cực)?", c: ["끄집어내다", "다가오다", "배우다", "노력하다"], a: 0, e: "<b>끄집어내다</b>: Kéo/lôi ra." },
+        { q: "Sự trưởng thành, lớn lên sau khi trải qua kinh nghiệm?", c: ["변화", "성장", "가치", "경험"], a: 1, e: "<b>성장</b> (Thành trưởng)." },
+        { q: "Từ mang nghĩa 'cuối cùng thì, rốt cuộc'?", c: ["점점", "아무리", "결국", "특히"], a: 2, e: "<b>결국</b> (Kết cục)." },
+        { q: "Phó từ 'một cách bất ngờ, ngoài ý muốn'?", c: ["의외로", "오히려", "도저히", "충분히"], a: 0, e: "<b>의외로</b> (Ý ngoại)." },
+        { q: "Sự 'cổ vũ, ủng hộ' tinh thần?", c: ["응원", "상처", "비유", "회복"], a: 0, e: "<b>응원</b> (Ứng viện)." },
+        { q: "Nhân vật chính trong một câu chuyện?", c: ["관찰자", "전문가", "주인공", "가해자"], a: 2, e: "<b>주인공</b> (Chủ nhân công)." },
+        { q: "Góc nhìn, quan điểm (thị điểm)?", c: ["시점", "시야", "방향", "이미지"], a: 0, e: "<b>시점</b> (Thị điểm)." },
+        { q: "Từ nào nghĩa là 'vòng luẩn quẩn, vòng xoáy ác tính'?", c: ["해결책", "악순환", "일기", "단어"], a: 1, e: "<b>악순환</b> (Ác tuần hoàn)." },
+        
+        // --- BẠO LỰC HỌC ĐƯỜNG & PHÁP LUẬT ---
+        { q: "Từ viết tắt của 'Bạo lực học đường'?", c: ["수능", "야자", "학폭", "생기부"], a: 2, e: "<b>학폭</b> (Học bạo) là viết tắt của 학교 폭력." },
+        { q: "Kẻ gây hại, thủ phạm trong các vụ bạo lực?", c: ["피해자", "가해자", "직장인", "연예인"], a: 1, e: "<b>가해자</b> (Gia hại giả)." },
+        { q: "Nạn nhân, người bị hại?", c: ["가해자", "피해자", "전문가", "관찰자"], a: 1, e: "<b>피해자</b> (Bị hại giả)." },
+        { q: "Từ lóng chỉ 'hình phạt quá nhẹ so với tội danh'?", c: ["사랑의 매", "솜방망이 처벌", "패널티", "트라우마"], a: 1, e: "<b>솜방망이 처벌</b>: Phạt bằng gậy bông." },
+        { q: "Hành động 'tố cáo, khởi kiện' (pháp lý)?", c: ["처벌", "고소", "벌", "금지시키다"], a: 1, e: "<b>고소</b> (Cáo tố)." },
+        { q: "Sang chấn tâm lý do bạo lực để lại?", c: ["힐링", "사이다", "트라우마", "이슈"], a: 2, e: "<b>트라우마</b> (Trauma)." },
+        { q: "Động từ 'tha thứ'?", c: ["용서하다", "저지르다", "다루다", "금지시키다"], a: 0, e: "<b>용서하다</b> (Dung thứ)." },
+        { q: "Hành động 'phạm phải, gây ra' tội ác?", c: ["다루다", "저지르다", "금지시키다", "극복하다"], a: 1, e: "<b>저지르다</b>: Gây ra, phạm phải." },
+        { q: "Tính từ chỉ sự 'khủng khiếp, kinh khủng'?", c: ["끔찍하다", "공정하다", "억울하다", "자연스럽다"], a: 0, e: "<b>끔찍하다</b>: Khủng khiếp." },
+        { q: "Động từ 'xử phạt, trừng phạt'?", c: ["처벌하다", "배려하다", "존중하다", "용서하다"], a: 0, e: "<b>처벌하다</b> (Xứ phạt)." },
+
+        // --- GIÁO DỤC & TUYỂN SINH ---
+        { q: "Kỳ thi tuyển sinh đại học quan trọng nhất Hàn Quốc?", c: ["수능", "야자", "생기부", "교대"], a: 0, e: "<b>수능</b> (Tu năng) - Kỳ thi CSAT." },
+        { q: "Từ lóng chỉ chương trình 'tự học ban đêm' ở trường?", c: ["교대", "학폭", "수능", "야자"], a: 3, e: "<b>야자</b>: Viết tắt của 야간 자율 학습 (Dạ gian tự luật học tập)." },
+        { q: "Hồ sơ học tập, sổ học bạ được viết tắt là gì?", c: ["생기부", "동아리", "봉사", "수능"], a: 0, e: "<b>생기부</b>: Viết tắt của 생활기록부 (Sinh hoạt ký lục bộ)." },
+        { q: "Hoạt động câu lạc bộ trong trường học?", c: ["봉사활동", "동아리 활동", "수능 시즌", "야자"], a: 1, e: "<b>동아리 활동</b>: Hoạt động câu lạc bộ." },
+        { q: "Hoạt động tình nguyện?", c: ["봉사활동", "야자", "생기부", "동아리 활동"], a: 0, e: "<b>봉사활동</b> (Phụng sự hoạt động)." },
+        { q: "Trường Đại học đào tạo giáo viên (Sư phạm)?", c: ["교대", "수능", "학폭", "동아리"], a: 0, e: "<b>교대</b>: Viết tắt của 교원대학교 (Giáo viên đại học hiệu)." },
+        { q: "Thuật ngữ 'cây roi vì tình yêu' (đánh để giáo dục)?", c: ["사랑의 매", "솜방망이 처벌", "체벌", "패널티"], a: 0, e: "<b>사랑의 매</b>: Cây roi tình yêu." },
+        { q: "Hành động 'làm rớt, đánh trượt' thí sinh?", c: ["떨어뜨리다", "불합격시키다", "감점하다", "합격하다"], a: 0, e: "<b>떨어뜨리다</b>: Làm rớt (nghĩa đen và bóng)." },
+        { q: "Hành động 'trừ điểm' trong bài thi?", c: ["감점", "체벌", "교육", "성장"], a: 0, e: "<b>감점</b> (Giảm điểm)." },
+        { q: "Hình phạt thể xác do giáo viên đánh học sinh?", c: ["체벌", "패널티", "트라우마", "벌"], a: 0, e: "<b>체벌</b> (Thể phạt)." },
+
+        // --- XÃ HỘI, KINH TẾ, TRUYỀN THÔNG ---
+        { q: "Cụm từ chỉ sự phát triển kinh tế thần tốc của Hàn Quốc?", c: ["사이다", "한강의 기적", "힐링", "팟캐스트"], a: 1, e: "<b>한강의 기적</b>: Kỳ tích sông Hàn." },
+        { q: "Từ chỉ 'sự công bằng, công chính'?", c: ["공정하다", "억울하다", "끔찍하다", "엉망이다"], a: 0, e: "<b>공정하다</b> (Công chính)." },
+        { q: "Cảm giác 'bất công, oan ức'?", c: ["억울하다", "공정하다", "뿌듯하다", "창피하다"], a: 0, e: "<b>억울하다</b>: Oan ức." },
+        { q: "Sự 'quan tâm, chăm sóc, để ý' đến người khác?", c: ["배려하다", "존중하다", "용서하다", "다루다"], a: 0, e: "<b>배려하다</b> (Phối lự)." },
+        { q: "Người đi làm, nhân viên văn phòng?", c: ["연예인", "가해자", "직장인", "아이돌"], a: 2, e: "<b>직장인</b> (Chức tràng nhân)." },
+        { q: "Từ lóng chỉ 'sự thỏa mãn, sảng khoái' (như uống nước có ga)?", c: ["힐링", "이슈", "사이다", "단풍"], a: 2, e: "<b>사이다</b>: Cider (Nước ngọt có ga)." },
+        { q: "Sự 'chữa lành, thư giãn' tâm hồn?", c: ["힐링", "트라우마", "고통", "광고"], a: 0, e: "<b>힐링</b>: Healing." },
+        { q: "Ánh nhìn, cách nhìn nhận của xã hội?", c: ["시선", "흥미", "이슈", "비유"], a: 0, e: "<b>시선</b> (Thị tuyến)." },
+        { q: "Trở nên 'lộn xộn, tồi tệ' (ví dụ: xã hội rối ren)?", c: ["엉망이 되다", "감정이 실리다", "파괴되다", "극복하다"], a: 0, e: "<b>엉망이 되다</b>: Lộn xộn, be bét." },
+        { q: "Từ tượng hình mô tả sự 'sặc sỡ, đầy màu sắc'?", c: ["속닥속닥", "알록달록", "복닥복닥", "점점"], a: 1, e: "<b>알록달록</b>: Sặc sỡ." }
     ];
 
     let currentQuestionIndex = 0;
+    let score = 0;
     const questionEl = document.getElementById("question");
     const choicesEl = document.getElementById("choices");
     const explanationEl = document.getElementById("explanation");
     const nextBtn = document.getElementById("next-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const statusText = document.getElementById("status-text");
+    const quizUi = document.getElementById("quiz-ui");
+    const resultScreen = document.getElementById("result-screen");
 
     function loadQuestion() {
         explanationEl.style.display = "none";
@@ -125,9 +183,14 @@
         choicesEl.innerHTML = "";
         
         const currentQuiz = quizData[currentQuestionIndex];
-        questionEl.innerText = currentQuiz.question;
+        
+        // Cập nhật tiến độ
+        statusText.innerText = `Câu ${currentQuestionIndex + 1} / ${quizData.length}`;
+        progressBar.style.width = `${((currentQuestionIndex) / quizData.length) * 100}%`;
+        
+        questionEl.innerText = `${currentQuestionIndex + 1}. ${currentQuiz.q}`;
 
-        currentQuiz.choices.forEach((choice, index) => {
+        currentQuiz.c.forEach((choice, index) => {
             const button = document.createElement("button");
             button.innerText = choice;
             button.classList.add("choice-btn");
@@ -142,21 +205,24 @@
 
         for (let i = 0; i < allButtons.length; i++) {
             allButtons[i].disabled = true;
-            if (i === currentQuiz.correct) {
+            if (i === currentQuiz.a) {
                 allButtons[i].classList.add("correct");
             }
         }
 
-        if (selectedIndex !== currentQuiz.correct) {
+        if (selectedIndex !== currentQuiz.a) {
             button.classList.add("wrong");
+        } else {
+            score++;
         }
 
-        explanationEl.innerHTML = currentQuiz.explanation;
+        explanationEl.innerHTML = currentQuiz.e;
         explanationEl.style.display = "block";
         nextBtn.style.display = "block";
 
         if (currentQuestionIndex === quizData.length - 1) {
-            nextBtn.innerText = "Làm lại từ đầu";
+            nextBtn.innerText = "Xem kết quả";
+            progressBar.style.width = "100%";
         } else {
             nextBtn.innerText = "Câu tiếp theo";
         }
@@ -167,9 +233,14 @@
         if (currentQuestionIndex < quizData.length) {
             loadQuestion();
         } else {
-            currentQuestionIndex = 0;
-            loadQuestion();
+            showResult();
         }
+    }
+    
+    function showResult() {
+        quizUi.style.display = "none";
+        resultScreen.style.display = "block";
+        resultScreen.querySelector('p').innerText = `Bạn đã trả lời đúng ${score}/${quizData.length} câu hỏi. Rất xuất sắc!`;
     }
 
     loadQuestion();
